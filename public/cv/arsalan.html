@@ -3,108 +3,98 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arsalan Qasim — CV (PDF)</title>
+  <title>Arsalan Qasim · CV</title>
   <meta name="robots" content="noindex" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: #F4F7FC;
-      color: #0B132B;
+      background: #1C1B1A;
+      color: #F8F5EE;
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     }
-    .card {
-      width: 100%;
-      max-width: 440px;
-      background: #FFFFFF;
-      border: 1px solid rgba(11, 19, 43, 0.1);
-      border-radius: 20px;
-      padding: 32px 26px;
-      text-align: center;
-      box-shadow: 0 18px 40px rgba(16, 42, 113, 0.08);
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(20, 19, 18, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #1849D6;
-      margin-bottom: 10px;
-    }
-    h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
-    p { margin-top: 8px; font-size: 15px; line-height: 1.5; color: #4A5568; }
-    .actions { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .meta strong { display: block; font-size: 16px; font-weight: 700; color: #FFFFFF; }
+    .meta span { font-size: 12.5px; color: #B8B2A8; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 46px;
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 600;
       text-decoration: none;
     }
-    .btn-primary { background: #102A71; color: #FFFFFF; }
-    .btn-secondary { background: #EEF3FC; color: #102A71; }
-    .links {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(11, 19, 43, 0.08);
+    .btn-primary { background: #FFFFFF; color: #111111; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.1); color: #F8F5EE; }
+    .viewer {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 12px 36px 12px;
       display: flex;
-      justify-content: center;
-      gap: 16px;
-      font-size: 13.5px;
+      flex-direction: column;
+      gap: 14px;
     }
-    .links a { color: #1849D6; text-decoration: none; font-weight: 500; }
+    .page-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #FFFFFF;
+      border-radius: 6px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <span class="tag">GlycoTwin · Resume</span>
-    <h1>Arsalan Qasim</h1>
-    <p id="status">Downloading CV and opening PDF in your browser...</p>
+  <header class="topbar">
+    <div class="meta">
+      <strong>Arsalan Qasim · CV</strong>
+      <span id="status">PDF copy saved to Downloads</span>
+    </div>
     <div class="actions">
-      <a class="btn btn-primary" href="../docs/arsalan-qasim-cv.pdf" download="Arsalan-Qasim-CV.pdf">Download CV (PDF)</a>
-      <a class="btn btn-secondary" href="../docs/arsalan-qasim-cv.pdf">View CV in Browser</a>
+      <a class="btn btn-primary" href="../docs/arsalan-qasim-cv.pdf" download="Arsalan-Qasim-CV.pdf">Download PDF</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/arsalan-qasim/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://arsalanqasim.vercel.app/" target="_blank" rel="noreferrer">Portfolio</a>
+      <a class="btn btn-ghost" href="../">GlycoTwin</a>
     </div>
-    <div class="links">
-      <a href="https://www.linkedin.com/in/arsalan-qasim/">LinkedIn</a>
-      <a href="https://arsalanqasim.vercel.app/">Portfolio</a>
-      <a href="../">GlycoTwin Demo</a>
-    </div>
+  </header>
+  <main class="viewer">
+    <img class="page-img" src="./arsalan-p1.webp" alt="Arsalan Qasim CV Page 1" width="1488" height="2105" />
+    <img class="page-img" src="./arsalan-p2.webp" alt="Arsalan Qasim CV Page 2" width="1488" height="2105" />
   </main>
   <script>
     (function () {
       var pdfUrl = '../docs/arsalan-qasim-cv.pdf';
-      var filename = 'Arsalan-Qasim-CV.pdf';
-      var opened = false;
-      function openPdf() {
-        if (opened) return;
-        opened = true;
-        window.location.href = pdfUrl;
-      }
+      var statusEl = document.getElementById('status');
       fetch(pdfUrl)
         .then(function (res) { return res.blob(); })
         .then(function (blob) {
           var blobUrl = URL.createObjectURL(blob);
           var a = document.createElement('a');
           a.href = blobUrl;
-          a.download = filename;
+          a.download = 'Arsalan-Qasim-CV.pdf';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          setTimeout(function () {
-            URL.revokeObjectURL(blobUrl);
-            openPdf();
-          }, 900);
+          setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 5000);
         })
         .catch(function () {
-          openPdf();
+          if (statusEl) statusEl.textContent = 'Tap Download PDF to save a copy';
         });
     })();
   </script>
