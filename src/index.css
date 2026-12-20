@@ -1,0 +1,238 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--stone-bg);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--stone-bg);
+    color: var(--ink-primary);
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 2px;
+  }
+
+  [data-surface="dark"] :focus-visible {
+    outline-color: var(--terracotta-on-dark);
+  }
+}
+
+/* Skip link & screen-reader utility (per Modern Web Guidance) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--espresso-950);
+  color: var(--paper-sheet);
+  font-weight: 500;
+  font-size: 14px;
+  box-shadow: var(--shadow-md);
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle section containment for below-the-fold performance */
+.section-deferred {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 760px;
+}
+
+/* Custom thin scrollbars inside the simulated phone viewport (isolated app teal) */
+.phone-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(11, 107, 88, 0.24) transparent;
+}
+.phone-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.phone-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.phone-scroll::-webkit-scrollbar-thumb {
+  background: rgba(11, 107, 88, 0.24);
+  border-radius: 999px;
+}
+
+/* Precision range slider matching authentic GlycoTwin mobile app controls */
+.glyco-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #d2e4db;
+  cursor: pointer;
+}
+.glyco-slider-dark {
+  background: #27443a;
+}
+.glyco-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0b6b58;
+  border: 2px solid #fffdf9;
+  box-shadow: 0 1px 4px rgba(8, 41, 32, 0.28);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.glyco-slider-dark::-webkit-slider-thumb {
+  background: #4ce0a8;
+  border-color: #0e241d;
+}
+.glyco-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0b6b58;
+  border: 2px solid #fffdf9;
+  box-shadow: 0 1px 4px rgba(8, 41, 32, 0.28);
+}
+.glyco-slider-dark::-moz-range-thumb {
+  background: #4ce0a8;
+  border-color: #0e241d;
+}
+.glyco-slider:active::-webkit-slider-thumb {
+  transform: scale(0.95);
+}
+
+/* Precision CSS-3D smartphone chassis */
+.phone-stage {
+  perspective: 1600px;
+  perspective-origin: 50% 45%;
+}
+
+.phone-chassis {
+  transform-style: preserve-3d;
+  transition: transform 320ms var(--ease-out), box-shadow 320ms var(--ease-out);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-chassis {
+    transform: none !important;
+    transition: none;
+  }
+}
+
+/* Responsive accessible data table (container-query driven per Modern Web Guidance) */
+.responsive-table-wrap {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+@container (width < 580px) {
+  .adaptive-table,
+  .adaptive-table thead,
+  .adaptive-table tbody,
+  .adaptive-table tr,
+  .adaptive-table th,
+  .adaptive-table td {
+    display: block;
+  }
+
+  .adaptive-table thead {
+    display: none;
+  }
+
+  .adaptive-table tbody tr {
+    margin-block-end: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--hairline-light);
+    border-radius: var(--radius-md);
+    background: var(--paper-pure);
+  }
+
+  .adaptive-table tbody th {
+    padding: 0 0 8px 0;
+    border-bottom: 1px solid var(--hairline-light);
+    margin-bottom: 8px;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .adaptive-table tbody td {
+    display: block;
+    padding: 5px 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .adaptive-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-align: left;
+  }
+}
+
+/* Subtle voice orb animation inside simulated phone Live Voice sheet */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes voice-breathe {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 0.9;
+    }
+    50% {
+      transform: scale(1.06);
+      opacity: 1;
+    }
+  }
+
+  .voice-orb-active {
+    animation: voice-breathe 2.6s var(--ease-out) infinite;
+  }
+}

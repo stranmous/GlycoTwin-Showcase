@@ -1,0 +1,71 @@
+/* GlycoTwin Showcase Design Tokens — V2 Daylight Travertine & Serif
+ * Outer Website World: Sunlit travertine & plaster + archival editorial paper + espresso charcoal + burnt terracotta
+ * Simulated Phone World (strictly isolated inside PhoneChassis3D): Authentic GlycoTwin mobile teal (#0B6B58 / #4CE0A8)
+ */
+
+:root {
+  /* Daylight Travertine & Archival Paper surfaces */
+  --stone-bg: #eae4da;
+  --stone-mid: #e1d9cc;
+  --stone-deep: #d4cab9;
+  --paper-sheet: #f8f5ee;
+  --paper-pure: #fffcf7;
+
+  /* Warm Espresso contrast surfaces (Video Theater, Closing Architecture/Team, Footer) */
+  --espresso-950: #171513;
+  --espresso-900: #211e1b;
+  --espresso-850: #2b2723;
+  --espresso-800: #36312c;
+
+  /* Text roles on daylight stone & paper */
+  --ink-primary: #1b1917;
+  --ink-secondary: #4a453e;
+  --ink-muted: #6e685f;
+
+  /* Text roles on warm espresso */
+  --on-dark-primary: #f8f5ee;
+  --on-dark-secondary: #cdc5b9;
+  --on-dark-muted: #988f83;
+
+  /* Editorial accents (zero green anywhere on outer website) */
+  --terracotta: #c2552d;
+  --terracotta-hover: #a54420;
+  --terracotta-soft: #f4e4dc;
+  --terracotta-on-dark: #e67d54;
+  --slate-series: #3d5a73;
+  --slate-series-soft: #e6edf3;
+  --amber-series: #b57222;
+  --amber-series-soft: #f5ebd9;
+  --crimson-alert: #a63429;
+  --crimson-alert-soft: #f7e4e2;
+
+  /* Hairlines */
+  --hairline-light: rgba(27, 25, 23, 0.11);
+  --hairline-light-strong: rgba(27, 25, 23, 0.2);
+  --hairline-dark: rgba(248, 245, 238, 0.12);
+  --hairline-dark-strong: rgba(248, 245, 238, 0.22);
+
+  /* Radii (nested math: inner = outer - padding, >= 4px) */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  /* Typography */
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-mid: 240ms;
+  --dur-slow: 420ms;
+
+  /* Calibrated architectural shadows */
+  --shadow-sheet: 0 28px 70px rgba(27, 25, 23, 0.08), 0 4px 16px rgba(27, 25, 23, 0.04);
+  --shadow-sm: 0 1px 2px rgba(27, 25, 23, 0.06);
+  --shadow-md: 0 10px 28px rgba(27, 25, 23, 0.08);
+  --shadow-phone: 0 36px 72px rgba(27, 25, 23, 0.34), 0 10px 24px rgba(27, 25, 23, 0.18);
+}

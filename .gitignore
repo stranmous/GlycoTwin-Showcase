@@ -1,0 +1,25 @@
+# Dependencies and build output
+node_modules/
+dist/
+.vite/
+coverage/
+.eslintcache
+*.local
+*.log
+
+# Environment secrets and keys
+.env
+.env.*
+*.pem
+*.key
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+
+# Large raw reference files in workspace root (kept locally, excluded from static deploy)
+/*.mp4
+/*.pdf
+/*.jpeg
+/*.jpg
+/*.png
