@@ -53,31 +53,6 @@ GlycoTwin combines Pakistani meal and barcode vision, personalized two hour bloo
 
 ---
 
-## Privacy, Licensing & Scope Boundary
-
-This public showcase repository intentionally excludes:
-
-- **Private production source code and secrets:** Only architectural specifications, sanitized API shapes, and a standalone browser simulation are published here.
-- **Patient level clinical data:** Every reported benchmark metric is an aggregate summary computed offline; zero raw patient rows or private user logs are included.
-- **License restricted model weights:** Trained South Asian food classifier weights stay strictly offline to comply with upstream dataset licensing terms.
-
----
-
-## Running & Publishing to GitHub Pages
-
-```bash
-npm install
-npm test         # Run ODE solver, Coach guard, video embed, and metrics integrity tests
-npm run dev      # Start local dev server
-npm run build    # Typecheck and generate static dist/ (configured with base: './')
-```
-
-To host live on GitHub Pages:
-1. Push to `main` and set **Settings -> Pages -> Source: GitHub Actions** to deploy automatically via `.github/workflows/deploy-pages.yml` to `https://stranmous.github.io/GlycoTwin-Showcase/`.
-2. Optional: paste a YouTube or Vimeo link into `SITE_CONFIG.video.embedUrl` in `src/data/siteConfig.ts` if you ever prefer an external player over the built in `public/video/glycotwin-showcase.mp4`.
-
----
-
 ## Authors & Academic Supervision
 
 - **Waqas Zafar** (`waqaszafarkhan8198@gmail.com` · [GitHub](https://github.com/stranmous) · [LinkedIn](https://www.linkedin.com/in/waqas75/) · [Portfolio](https://waqas.codes))
