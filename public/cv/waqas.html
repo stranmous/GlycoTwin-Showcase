@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waqas Zafar — CV (PDF)</title>
+  <meta name="robots" content="noindex" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #F4F7FC;
+      color: #0B132B;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #FFFFFF;
+      border: 1px solid rgba(11, 19, 43, 0.1);
+      border-radius: 20px;
+      padding: 32px 26px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(16, 42, 113, 0.08);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1849D6;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+    p { margin-top: 8px; font-size: 15px; line-height: 1.5; color: #4A5568; }
+    .actions { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 46px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-primary { background: #102A71; color: #FFFFFF; }
+    .btn-secondary { background: #EEF3FC; color: #102A71; }
+    .links {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(11, 19, 43, 0.08);
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      font-size: 13.5px;
+    }
+    .links a { color: #1849D6; text-decoration: none; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="tag">GlycoTwin · Resume</span>
+    <h1>Waqas Zafar</h1>
+    <p id="status">Downloading CV and opening PDF in your browser...</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="../docs/waqas-zafar-cv.pdf" download="Waqas-Zafar-CV.pdf">Download CV (PDF)</a>
+      <a class="btn btn-secondary" href="../docs/waqas-zafar-cv.pdf">View CV in Browser</a>
+    </div>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/waqas75/">LinkedIn</a>
+      <a href="https://waqas.codes">waqas.codes</a>
+      <a href="../">GlycoTwin Demo</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var pdfUrl = '../docs/waqas-zafar-cv.pdf';
+      var filename = 'Waqas-Zafar-CV.pdf';
+      var opened = false;
+      function openPdf() {
+        if (opened) return;
+        opened = true;
+        window.location.href = pdfUrl;
+      }
+      fetch(pdfUrl)
+        .then(function (res) { return res.blob(); })
+        .then(function (blob) {
+          var blobUrl = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () {
+            URL.revokeObjectURL(blobUrl);
+            openPdf();
+          }, 900);
+        })
+        .catch(function () {
+          openPdf();
+        });
+    })();
+  </script>
+</body>
+</html>
