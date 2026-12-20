@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Github, Menu, X } from 'lucide-react';
+import { Download, Github, Menu, X } from 'lucide-react';
 import { SITE_CONFIG } from '../../data/siteConfig';
 import { GlycoTwinLogo } from '../brand/GlycoTwinLogo';
 
@@ -121,7 +121,19 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden items-center lg:flex">
+        <div className="hidden items-center gap-2.5 lg:flex">
+          <a
+            href={SITE_CONFIG.appDownload.apkUrl}
+            className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-[13.5px] font-semibold transition-colors duration-150 ${
+              overDark
+                ? 'border-[#f8f5ee]/25 bg-[#171513]/40 text-[#f8f5ee] hover:border-[#e67d54] hover:text-[#e67d54]'
+                : 'border-[#1b1917]/22 bg-[#f8f5ee]/65 text-[#1b1917] hover:border-[#a54420] hover:text-[#a54420]'
+            }`}
+          >
+            <Download className="h-3.5 w-3.5" strokeWidth={1.9} />
+            <span>Download APK</span>
+          </a>
+
           <a
             href={SITE_CONFIG.links.showcaseRepo}
             target="_blank"
@@ -185,10 +197,18 @@ export function Navbar() {
               );
             })}
             <div
-              className={`mt-3 border-t pt-3 ${
+              className={`mt-3 flex flex-wrap items-center gap-2.5 border-t pt-3 ${
                 overDark ? 'border-[#f8f5ee]/12' : 'border-[#1b1917]/10'
               }`}
             >
+              <a
+                href={SITE_CONFIG.appDownload.apkUrl}
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex items-center gap-2 rounded-full bg-[#a54420] px-4 py-2 text-[13.5px] font-semibold text-[#f8f5ee]"
+              >
+                <Download className="h-3.5 w-3.5" strokeWidth={1.9} />
+                <span>Download APK</span>
+              </a>
               <a
                 href={SITE_CONFIG.links.showcaseRepo}
                 target="_blank"

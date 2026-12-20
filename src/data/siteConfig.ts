@@ -23,6 +23,13 @@ export interface SiteConfig {
     showcaseRepo: string;
     githubLabel: string;
   };
+  appDownload: {
+    version: string;
+    platformLabel: string;
+    sizeLabel: string;
+    apkUrl: string;
+    releasePageUrl: string;
+  };
   video: {
     /**
      * Self-hosted web-optimized 1080p MP4 (faststart enabled, loaded only on play).
@@ -50,6 +57,13 @@ export const SITE_CONFIG: SiteConfig = {
   links: {
     showcaseRepo: 'https://github.com/stranmous/GlycoTwin-Showcase',
     githubLabel: 'GitHub',
+  },
+  appDownload: {
+    version: 'v1.0.0',
+    platformLabel: 'Android APK',
+    sizeLabel: '128 MB',
+    apkUrl: 'https://github.com/stranmous/GlycoTwin-Showcase/releases/download/v1.0.0/GlycoTwin.apk',
+    releasePageUrl: 'https://github.com/stranmous/GlycoTwin-Showcase/releases/tag/v1.0.0',
   },
   video: {
     localVideoPath: './video/glycotwin-showcase.mp4',

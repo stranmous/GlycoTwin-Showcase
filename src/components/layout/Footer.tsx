@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Download } from 'lucide-react';
 import { SITE_CONFIG } from '../../data/siteConfig';
 import { GlycoTwinLogo } from '../brand/GlycoTwinLogo';
 
@@ -18,6 +18,15 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col items-start gap-2 font-mono-num text-[12px] md:items-end">
+            <a
+              href={SITE_CONFIG.appDownload.apkUrl}
+              className="inline-flex items-center gap-1.5 text-[#e67d54] transition-colors hover:text-[#f8f5ee]"
+            >
+              <Download className="h-3.5 w-3.5" strokeWidth={1.8} />
+              <span>
+                Download {SITE_CONFIG.appDownload.platformLabel} ({SITE_CONFIG.appDownload.version})
+              </span>
+            </a>
             <a
               href={SITE_CONFIG.links.showcaseRepo}
               target="_blank"

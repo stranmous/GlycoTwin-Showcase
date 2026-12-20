@@ -18,6 +18,7 @@ coverage/
 Thumbs.db
 
 # Large raw reference files in workspace root (kept locally, excluded from static deploy)
+/*.apk
 /*.mp4
 /*.pdf
 /*.jpeg

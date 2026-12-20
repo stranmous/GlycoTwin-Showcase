@@ -2,7 +2,7 @@
 
 **A full stack AI mobile app and personalized glucose digital twin built for Pakistani diets.**
 
-[Live Interactive Website](https://stranmous.github.io/GlycoTwin-Showcase/) · [Product Capabilities](#product-capabilities) · [System Architecture](#system-architecture) · [ML Benchmarks (47 Studies)](#ml-benchmarks-47-studies) · [Full Docs](#deep-dive-documentation) · [Authors](#authors--academic-supervision)
+[Live Interactive Website](https://stranmous.github.io/GlycoTwin-Showcase/) · [Download Android APK](https://github.com/stranmous/GlycoTwin-Showcase/releases/tag/v1.0.0) · [Product Capabilities](#product-capabilities) · [System Architecture](#system-architecture) · [ML Benchmarks (47 Studies)](#ml-benchmarks-47-studies) · [Full Docs](#deep-dive-documentation) · [Authors](#authors--academic-supervision)
 
 [![GlycoTwin Showcase Preview](public/images/og-preview.jpg)](https://stranmous.github.io/GlycoTwin-Showcase/)
 

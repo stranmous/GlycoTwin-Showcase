@@ -1,5 +1,6 @@
-import { ArrowDown, ArrowUpRight, Play, Terminal } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Download, Play, Smartphone, Terminal } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { SITE_CONFIG } from '../../data/siteConfig';
 import { PhoneAppShell } from '../phone/PhoneAppShell';
 import { type GuidedDemoPreset, useSimulator } from '../phone/SimulatorContext';
 
@@ -91,18 +92,26 @@ export function HeroSection() {
                 GlycoTwin is a full stack AI mobile app and personalized glucose digital twin built for Pakistani diets. It combines dish and barcode vision, two hour glucose forecasting, interactive What If simulations, and a safety guarded English and Urdu voice coach.
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-3.5">
+              <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
                 <a
                   href="#simulator"
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#1b1917] px-5.5 text-[14px] font-medium text-[#f8f5ee] transition-colors duration-150 hover:bg-[#312d28] sm:h-12 sm:px-6 sm:text-[14.5px]"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#1b1917] px-5 text-[14px] font-medium text-[#f8f5ee] transition-colors duration-150 hover:bg-[#312d28] sm:h-12 sm:px-5.5 sm:text-[14.5px]"
                 >
                   <span>Explore live phone</span>
                   <ArrowDown className="h-4 w-4" strokeWidth={1.7} />
                 </a>
 
                 <a
+                  href={SITE_CONFIG.appDownload.apkUrl}
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#a54420] px-5 text-[14px] font-medium text-[#f8f5ee] transition-colors duration-150 hover:bg-[#8d3819] sm:h-12 sm:px-5.5 sm:text-[14.5px]"
+                >
+                  <Download className="h-4 w-4" strokeWidth={1.8} />
+                  <span>Download APK</span>
+                </a>
+
+                <a
                   href="#video"
-                  className="inline-flex h-11 items-center gap-2 rounded-full border border-[#1b1917]/20 bg-[#f8f5ee]/90 px-5 text-[14px] font-medium text-[#1b1917] backdrop-blur-sm transition-colors duration-150 hover:bg-[#fffcf7] sm:h-12 sm:px-5.5 sm:text-[14.5px]"
+                  className="inline-flex h-11 items-center gap-2 rounded-full border border-[#1b1917]/20 bg-[#f8f5ee]/90 px-4.5 text-[14px] font-medium text-[#1b1917] backdrop-blur-sm transition-colors duration-150 hover:bg-[#fffcf7] sm:h-12 sm:px-5 sm:text-[14.5px]"
                 >
                   <Play className="h-3.5 w-3.5 fill-current text-[#c2552d]" />
                   <span>Watch showcase film</span>
@@ -215,6 +224,44 @@ export function HeroSection() {
                     <ArrowUpRight className="h-3.5 w-3.5 opacity-70" strokeWidth={1.6} />
                   </button>
                 ))}
+              </div>
+
+              {/* Seamless real Android APK download strip */}
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#1b1917]/12 pt-5">
+                <div className="flex items-start gap-3">
+                  <Smartphone
+                    className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#a54420]"
+                    strokeWidth={1.7}
+                  />
+                  <div>
+                    <p className="text-[14px] font-medium text-[#1b1917]">
+                      Install GlycoTwin on your Android phone
+                    </p>
+                    <p className="mt-0.5 font-mono-num text-[11.5px] text-[#6e685f]">
+                      {SITE_CONFIG.appDownload.platformLabel} · {SITE_CONFIG.appDownload.version} ·{' '}
+                      {SITE_CONFIG.appDownload.sizeLabel} · GitHub Release
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3.5">
+                  <a
+                    href={SITE_CONFIG.appDownload.apkUrl}
+                    className="inline-flex h-10 items-center gap-2 rounded-full bg-[#1b1917] px-4.5 text-[13.5px] font-medium text-[#f8f5ee] transition-colors duration-150 hover:bg-[#312d28]"
+                  >
+                    <Download className="h-3.5 w-3.5" strokeWidth={1.8} />
+                    <span>Download APK</span>
+                  </a>
+                  <a
+                    href={SITE_CONFIG.appDownload.releasePageUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 border-b border-[#1b1917]/28 pb-0.5 text-[13px] font-medium text-[#1b1917] transition-colors hover:border-[#c2552d] hover:text-[#c2552d]"
+                  >
+                    <span>Release notes</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 opacity-70" strokeWidth={1.6} />
+                  </a>
+                </div>
               </div>
             </div>
           </div>
