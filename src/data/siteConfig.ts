@@ -69,8 +69,8 @@ export const SITE_CONFIG: SiteConfig = {
     localVideoPath: './video/glycotwin-showcase.mp4',
     embedUrl: '',
     durationLabel: '02:10',
-    posterPath: './images/hero-daylight.webp',
-    posterAlt: 'Sunlit table with saffron chicken biryani framing the GlycoTwin walkthrough video',
+    posterPath: './images/walkthrough-poster.webp',
+    posterAlt: 'GlycoTwin horizontal showcase poster displaying live mobile app screens, meal simulation proof, and capabilities',
     title: 'GlycoTwin product walkthrough',
     caption:
       'Meal scanning, two hour glucose simulation, personal calibration, and bilingual Urdu or English coaching in one mobile app.',

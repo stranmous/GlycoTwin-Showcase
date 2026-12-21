@@ -105,18 +105,18 @@ export function VideoTheaterSection() {
                 className="h-full w-full bg-black object-contain"
               />
             ) : (
-              <div className="relative h-full w-full">
+              <div className="relative h-full w-full bg-[#141210]">
                 <img
                   src={SITE_CONFIG.video.posterPath}
                   alt={SITE_CONFIG.video.posterAlt}
-                  width={1600}
-                  height={900}
+                  width={1800}
+                  height={1200}
                   loading="lazy"
-                  className="h-full w-full object-cover opacity-55"
+                  className="h-full w-full object-contain opacity-75"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#171513]/92 via-[#171513]/45 to-[#171513]/30"
+                  className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(23,21,19,0.68)_0%,rgba(23,21,19,0.28)_50%,rgba(23,21,19,0.52)_100%)]"
                 />
 
                 <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
